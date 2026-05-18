@@ -9,14 +9,40 @@ function openModal() {
   document.body.style.overflow = 'hidden';
 }
 
-// ABRIR MODAL COM SEGMENTO
+// ABRIR MODAL COM SEGMENTO (CORRIGIDO E ATUALIZADO)
 function openModalWithSegment(segment) {
   openModal();
+  
   setTimeout(() => {
     const pj = document.getElementById('seg-pj');
     const pf = document.getElementById('seg-pf');
-    if (pj) pj.value = segment;
-    if (pf) pf.value = segment;
+
+    // Estrutura HTML idêntica para os dois selects para evitar erros
+    const opcoesCorretas = `
+      <option value="">Selecione seu segmento</option>
+      <option value="Empresa">Empresa — Regularização Completa</option>
+      <option value="AFE">AFE — Autorização de Funcionamento</option>
+      <option value="AE">AE — Autorização Especial</option>
+      <option value="Regularizacao">Regularização Sanitária</option>
+      <option value="SNGPC">SNGPC — Gerenciamento de Controlados</option>
+      <option value="SNCR">SNCR — Controle de Receituários</option>
+      <option value="Farmacia_Popular">Farmácia Popular</option>
+      <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
+      <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+      <option value="Venda de Farmácia">Venda de Farmácias</option>
+    `;
+
+    // Atualiza o select de PJ se ele existir na tela
+    if (pj) {
+      pj.innerHTML = opcoesCorretas;
+      pj.value = segment;
+    }
+    
+    // Atualiza o select de PF se ele existir na tela
+    if (pf) {
+      pf.innerHTML = opcoesCorretas;
+      pf.value = segment;
+    }
   }, 300);
 }
 
@@ -45,7 +71,7 @@ function switchTab(type) {
   }
 }
 
-// ENVIAR WHATSAPP - VALIDAÇÃO TOTAL CORRIGIDA
+// ENVIAR WHATSAPP - VALIDAÇÃO TOTAL E LIMPEZA (SEM FECHAR O MODAL)
 function enviarWpp(tipo) {
   let nome = '', documento = '', telefone = '', email = '', segmento = '', solicitacao = '';
 
@@ -67,7 +93,7 @@ function enviarWpp(tipo) {
     solicitacao = document.getElementById('sol-pf').value.trim();
   }
 
-  // VALIDAÇÃO DE TODOS OS CAMPOS (ORDEM CORRIGIDA)
+  // VALIDAÇÃO DE TODOS OS CAMPOS
   if (!nome) {
     alert("❌ Por favor, preencha o campo Nome / Pessoa para Contato.");
     return;
@@ -102,8 +128,29 @@ function enviarWpp(tipo) {
                 `*Segmento:* ${segmento}%0A%0A` +
                 `*Solicitação:* ${solicitacao}`;
 
+  // Abre a API do WhatsApp na aba nova
   window.open(`https://wa.me/5563992050375?text=${texto}`, '_blank');
   alert("✅ Redirecionando para o WhatsApp...");
+
+  // ==========================================
+  // APENAS LIMPA OS CAMPOS (O MODAL FICA ABERTO)
+  // ==========================================
+  
+  // Limpa a aba de Pessoa Jurídica (PJ)
+  if (document.getElementById('contato-pj')) document.getElementById('contato-pj').value = '';
+  if (document.getElementById('cnpj'))       document.getElementById('cnpj').value = '';
+  if (document.getElementById('tel-pj'))    document.getElementById('tel-pj').value = '';
+  if (document.getElementById('email-pj'))  document.getElementById('email-pj').value = '';
+  if (document.getElementById('sol-pj'))    document.getElementById('sol-pj').value = '';
+  if (document.getElementById('seg-pj'))    document.getElementById('seg-pj').value = '';
+
+  // Limpa a aba de Pessoa Física (PF)
+  if (document.getElementById('nome-pf'))   document.getElementById('nome-pf').value = '';
+  if (document.getElementById('cpf'))       document.getElementById('cpf').value = '';
+  if (document.getElementById('tel-pf'))    document.getElementById('tel-pf').value = '';
+  if (document.getElementById('email-pf'))  document.getElementById('email-pf').value = '';
+  if (document.getElementById('sol-pf'))    document.getElementById('sol-pf').value = '';
+  if (document.getElementById('seg-pf'))    document.getElementById('seg-pf').value = '';
 }
 
 // ANIMAÇÕES
