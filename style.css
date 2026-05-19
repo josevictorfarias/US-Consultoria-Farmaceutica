@@ -9,7 +9,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-/* AJUSTE GLOBAL - RESOLVE O FUNDO CREME LATERAL */
+/* AJUSTE GLOBAL - MANTÉM AS LATERAIS CORRIGIDAS */
 html {
 scroll-behavior: smooth;
 width: 100%;
@@ -198,11 +198,11 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 2
 .btn-insta:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(131,58,180,.5);filter:brightness(1.1)}
 .btn-insta svg{width:22px;height:22px;flex-shrink:0}
 
-/* PROCESSO */
+/* PROCESSO - SEÇÃO REPARADA COMPLETA E CORRIGIDA */
 #processo{padding:100px 0;background:#fff;overflow:hidden}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;position:relative}
 .steps::before{content:'';position:absolute;top:38px;left:calc(12.5% + 20px);right:calc(12.5% + 20px);height:2px;background:linear-gradient(90deg,var(--gm),var(--gold));z-index:0}
-.step text-align:center;position:relative;z-index:1}
+.step {text-align:center;position:relative;z-index:1}
 .step-num{width:56px;height:56px;border-radius:50%;background:var(--gd);color:var(--gold);font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border:3px solid var(--cream);box-shadow:0 0 0 4px var(--gm)}
 .step h4{font-size:1rem;color:var(--gd);margin-bottom:8px;font-weight:700}
 .step p{font-size:.84rem;color:var(--tt)}
