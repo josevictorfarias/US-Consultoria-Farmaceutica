@@ -296,12 +296,21 @@ animation:floatW 3s ease-in-out infinite
 
 /* MOBILE */
 @media(max-width:900px){
-.hero .container{grid-template-columns:1fr;gap:40px}
+/* AJUSTE COMPLEMENTAR: Força o container do hero a se alinhar em coluna no celular */
+.hero .container{
+display:flex !important;
+flex-direction: column !important;
+gap:40px;
+padding-top:40px;
+padding-bottom:40px;
+}
 
-/* CORREÇÃO DO BLOCO VERDE: Reativado para aparecer no topo inteiriço no celular */
+/* CORREÇÃO DO BLOCO VERDE: Adicionado o fundo correto invisível no estilo padrão */
 .hero-card{
 display:block !important;
-width:100%;
+width:100% !important;
+background: rgba(255,255,255,.06) !important;
+border: 1px solid rgba(255,255,255,.12) !important;
 margin-bottom:10px;
 }
 
