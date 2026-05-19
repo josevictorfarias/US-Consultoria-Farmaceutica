@@ -297,7 +297,14 @@ animation:floatW 3s ease-in-out infinite
 /* MOBILE */
 @media(max-width:900px){
 .hero .container{grid-template-columns:1fr;gap:40px}
-.hero-card{display:none}
+
+/* CORREÇÃO DO BLOCO VERDE: Reativado para aparecer no topo inteiriço no celular */
+.hero-card{
+display:block !important;
+width:100%;
+margin-bottom:10px;
+}
+
 .sobre-grid{grid-template-columns:1fr}
 .sobre-visual{display:none}
 .sobre-text{padding-left:0}
