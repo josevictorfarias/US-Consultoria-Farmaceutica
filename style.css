@@ -9,7 +9,6 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-/* APENAS ESTA PARTE FOI AJUSTADA PARA RETIRAR O ERRO DA LATERAL NO CELULAR */
 html{
 scroll-behavior:smooth;
 width:100%;
@@ -131,7 +130,6 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 2
 .seg-btn{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;border-radius:14px;background:var(--gd);border:none;cursor:pointer;transition:all .25s;box-shadow:0 6px 20px rgba(13,51,32,.2);font-family:'Outfit',sans-serif;width:100%;gap:12px}
 .seg-btn:hover{background:var(--gm);transform:translateY(-3px);box-shadow:0 12px 30px rgba(13,51,32,.3)}
 .seg-btn.featured{background:linear-gradient(135deg,var(--gd),var(--gm));border:2px solid var(--gold)}
-/* 8º segmento — destaque especial */
 .seg-btn.seg-btn-novo{background:linear-gradient(135deg,#1a3a5c,#2a5a8c);border:2px solid var(--gold)}
 .seg-btn.seg-btn-novo:hover{background:linear-gradient(135deg,#2a5a8c,#1a3a5c)}
 .seg-left{display:flex;align-items:center;gap:18px;flex:1;min-width:0}
@@ -144,14 +142,12 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:16px 2
 .btn-soli-seg:hover{background:var(--goldl);transform:scale(1.05)}
 .btn-soli-seg.novo-badge{background:var(--gold)}
 
-/* SERVIÇOS */
+/* SERVIÇOS - LINHA VERDE REMOVIDA */
 #servicos{padding:60px 0 100px;background:var(--cream)}
 .sec-hd{margin-bottom:60px}
 .srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .srv-card{background:#fff;border-radius:var(--r);padding:36px 30px;border:1px solid rgba(13,51,32,.07);box-shadow:var(--shdm);transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gm),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .srv-card:hover{transform:translateY(-8px);box-shadow:var(--shdl)}
-.srv-card:hover::before{transform:scaleX(1)}
 .srv-ico{width:60px;height:60px;border-radius:16px;background:rgba(30,102,64,.1);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
 .srv-ico svg{width:28px;height:28px;color:var(--gm)}
 .srv-tag{display:inline-block;background:rgba(30,102,64,.08);color:var(--gm);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:12px}
@@ -296,7 +292,6 @@ animation:floatW 3s ease-in-out infinite
 
 /* MOBILE */
 @media(max-width:900px){
-/* AJUSTE COMPLEMENTAR: Força o container do hero a se alinhar em coluna no celular */
 .hero .container{
 display:flex !important;
 flex-direction: column !important;
@@ -305,12 +300,12 @@ padding-top:40px;
 padding-bottom:40px;
 }
 
-/* CORREÇÃO DO BLOCO VERDE: Adicionado o fundo correto invisível no estilo padrão */
+/* Força o bloco a aparecer no celular com fundo verde escuro sólido para garantir contraste */
 .hero-card{
 display:block !important;
 width:100% !important;
-background: rgba(255,255,255,.06) !important;
-border: 1px solid rgba(255,255,255,.12) !important;
+background: #123e27 !important;
+border: 1px solid rgba(255,255,255,.15) !important;
 margin-bottom:10px;
 }
 
@@ -341,45 +336,9 @@ nav{padding:14px 20px}
 .mob-menu a:hover{color:var(--gold)}
 .mob-close{position:absolute;top:24px;right:28px;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none}
 
-/* ==========================================================================
-ESTILOS DO POP-UP DE BOAS-VINDAS (NÍVEL PREMIUM)
-========================================================================== */
+/* POP-UP DE BOAS-VINDAS */
 .welcome-overlay {
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background-color: rgba(13, 51, 32, 0.75); /* Fundo escuro verde semitransparente */
-backdrop-filter: blur(8px); /* Efeito de vidro borrado ao fundo */
-z-index: 99999; /* Garante que fique acima de absolutamente tudo */
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 20px;
-transition: opacity 0.5s ease, visibility 0.5s ease;
-opacity: 1;
-visibility: visible;
-}
-
-/* Caixa do Modal */
-.welcome-box {
-background-color: var(--cream, #f8f5ef);
-padding: 40px 30px;
-border-radius: 24px;
-max-width: 480px;
-width: 100%;
-text-align: center;
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-border: 1px solid rgba(201, 162, 39, 0.2); /* Bordinha dourada bem sutil */
-animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-/* ==========================================================================
-ESTILOS DO POP-UP DE BOAS-VINDAS (NÍVEL PREMIUM) - CORRIGIDO SEM PISCAR
-========================================================================== */
-.welcome-overlay {
-display: none; /* Começa totalmente escondido para não piscar no F5 */
+display: none;
 position: fixed;
 top: 0;
 left: 0;
@@ -395,7 +354,6 @@ transition: opacity 0.5s ease, visibility 0.5s ease;
 opacity: 1;
 }
 
-/* Caixa do Modal */
 .welcome-box {
 background-color: var(--cream, #f8f5ef);
 padding: 40px 30px;
@@ -408,7 +366,6 @@ border: 1px solid rgba(201, 162, 39, 0.2);
 animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-/* Logo US dentro do modal */
 .welcome-overlay .welcome-box .welcome-logo {
 display: flex;
 width: 75px;
@@ -425,7 +382,6 @@ border-radius: 18px;
 box-shadow: 0 8px 20px rgba(13, 51, 32, 0.2);
 }
 
-/* Título */
 .welcome-box h2 {
 font-family: 'Playfair Display', serif;
 color: var(--td, #1a1a1a);
@@ -439,7 +395,6 @@ color: var(--gd, #0d3320);
 font-weight: 900;
 }
 
-/* Texto descritivo */
 .welcome-box p {
 font-family: 'Outfit', sans-serif;
 color: var(--tm, #3d3d3d);
@@ -448,7 +403,6 @@ line-height: 1.6;
 margin-bottom: 32px;
 }
 
-/* Botão de Ação Premium */
 .welcome-btn {
 font-family: 'Outfit', sans-serif;
 background-color: var(--gd, #0d3320);
@@ -470,13 +424,11 @@ transform: translateY(-2px);
 box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
 }
 
-/* Classe de animação para sumir suavemente */
 .welcome-hidden {
 opacity: 0;
 visibility: hidden;
 }
 
-/* Animação de entrada da caixinha */
 @keyframes scaleUp {
 from {
 transform: scale(0.8);
