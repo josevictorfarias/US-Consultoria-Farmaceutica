@@ -14,8 +14,8 @@ function openModalWithSegment(segment) {
   openModal();
   
   setTimeout(() => {
-    const pj = document.getElementById('seg-pj');
-    const pf = document.getElementById('seg-pf');
+    const pj = document.getElementById('seg-pj') || document.getElementById('segmento-pj') || document.getElementById('seg-topo');
+    const pf = document.getElementById('seg-pf') || document.getElementById('segmento-pf');
 
     // Estrutura HTML idêntica para os dois selects para evitar erros
     const opcoesCorretas = `
@@ -35,13 +35,13 @@ function openModalWithSegment(segment) {
     // Atualiza o select de PJ se ele existir na tela
     if (pj) {
       pj.innerHTML = opcoesCorretas;
-      pj.value = segment;
+      if (segment) pj.value = segment;
     }
     
     // Atualiza o select de PF se ele existir na tela
     if (pf) {
       pf.innerHTML = opcoesCorretas;
-      pf.value = segment;
+      if (segment) pf.value = segment;
     }
   }, 300);
 }
@@ -71,26 +71,45 @@ function switchTab(type) {
   }
 }
 
-// ENVIAR WHATSAPP - VALIDAÇÃO TOTAL E LIMPEZA (SEM FECHAR O MODAL)
+// ENVIAR WHATSAPP - RESOLVIDO ERRO DE VALIDAÇÃO DO SELECIONAR SEGMENTO
 function enviarWpp(tipo) {
   let nome = '', documento = '', telefone = '', email = '', segmento = '', solicitacao = '';
 
   if (tipo === 'pj') {
-    nome = document.getElementById('contato-pj').value.trim();
-    documento = document.getElementById('cnpj').value.trim();
-    telefone = document.getElementById('tel-pj').value.trim();
-    email = document.getElementById('email-pj').value.trim();
-    const select = document.getElementById('seg-pj');
-    segmento = select.options[select.selectedIndex].text;
-    solicitacao = document.getElementById('sol-pj').value.trim();
+    const elNome = document.getElementById('contato-pj') || document.getElementById('nome-pj') || document.getElementById('contato');
+    const elDoc = document.getElementById('cnpj') || document.getElementById('cnpj-pj') || document.getElementById('documento-pj');
+    const elTel = document.getElementById('tel-pj') || document.getElementById('telefone-pj') || document.getElementById('tel');
+    const elEmail = document.getElementById('email-pj') || document.getElementById('mail-pj') || document.getElementById('email');
+    const elSelect = document.getElementById('seg-pj') || document.getElementById('segmento-pj') || document.getElementById('seg-topo') || document.querySelector('select');
+    const elSol = document.getElementById('sol-pj') || document.getElementById('solicitacao-pj') || document.getElementById('sol');
+
+    nome = elNome ? elNome.value.trim() : '';
+    documento = elDoc ? elDoc.value.trim() : '';
+    telefone = elTel ? elTel.value.trim() : '';
+    email = elEmail ? elEmail.value.trim() : '';
+    
+    if (elSelect && elSelect.selectedIndex >= 0) {
+      // Pega o texto visível caso o value HTML esteja em branco ou ausente
+      segmento = elSelect.options[elSelect.selectedIndex].text.trim();
+    }
+    solicitacao = elSol ? elSol.value.trim() : '';
   } else {
-    nome = document.getElementById('nome-pf').value.trim();
-    documento = document.getElementById('cpf').value.trim();
-    telefone = document.getElementById('tel-pf').value.trim();
-    email = document.getElementById('email-pf').value.trim();
-    const select = document.getElementById('seg-pf');
-    segmento = select.options[select.selectedIndex].text;
-    solicitacao = document.getElementById('sol-pf').value.trim();
+    const elNome = document.getElementById('nome-pf') || document.getElementById('contato-pf');
+    const elDoc = document.getElementById('cpf') || document.getElementById('cpf-pf');
+    const elTel = document.getElementById('tel-pf') || document.getElementById('telefone-pf');
+    const elEmail = document.getElementById('email-pf');
+    const elSelect = document.getElementById('seg-pf') || document.getElementById('segmento-pf');
+    const elSol = document.getElementById('sol-pf') || document.getElementById('solicitacao-pf');
+
+    nome = elNome ? elNome.value.trim() : '';
+    documento = elDoc ? elDoc.value.trim() : '';
+    telefone = elTel ? elTel.value.trim() : '';
+    email = elEmail ? elEmail.value.trim() : '';
+    
+    if (elSelect && elSelect.selectedIndex >= 0) {
+      segmento = elSelect.options[elSelect.selectedIndex].text.trim();
+    }
+    solicitacao = elSol ? elSol.value.trim() : '';
   }
 
   // VALIDAÇÃO DE TODOS OS CAMPOS
@@ -110,16 +129,19 @@ function enviarWpp(tipo) {
     alert("❌ Por favor, preencha o campo E-mail.");
     return;
   }
-  if (segmento.includes("Selecione seu segmento") || segmento === "") {
+  
+  // VALIDAÇÃO INTELIGENTE DO SEGMENTO
+  if (!segmento || segmento === "" || segmento.toLowerCase().includes("selecione seu segmento")) {
     alert("❌ Por favor, selecione um Segmento.");
     return;
   }
+  
   if (!solicitacao) {
     alert("❌ Por favor, preencha o campo Solicitação.");
     return;
   }
 
-  // Se todos estiverem preenchidos → envia
+  // Envio dos dados para o WhatsApp
   const texto = `📌 *NOVO ORÇAMENTO - US Consultoria Farmacêutica*%0A%0A` +
                 `*Nome:* ${nome}%0A` +
                 `*${tipo === 'pj' ? 'CNPJ' : 'CPF'}:* ${documento}%0A` +
@@ -128,29 +150,26 @@ function enviarWpp(tipo) {
                 `*Segmento:* ${segmento}%0A%0A` +
                 `*Solicitação:* ${solicitacao}`;
 
-  // Abre a API do WhatsApp na aba nova
   window.open(`https://wa.me/5563992050375?text=${texto}`, '_blank');
   alert("✅ Redirecionando para o WhatsApp...");
 
-  // ==========================================
-  // APENAS LIMPA OS CAMPOS (O MODAL FICA ABERTO)
-  // ==========================================
-  
-  // Limpa a aba de Pessoa Jurídica (PJ)
-  if (document.getElementById('contato-pj')) document.getElementById('contato-pj').value = '';
-  if (document.getElementById('cnpj'))       document.getElementById('cnpj').value = '';
-  if (document.getElementById('tel-pj'))    document.getElementById('tel-pj').value = '';
-  if (document.getElementById('email-pj'))  document.getElementById('email-pj').value = '';
-  if (document.getElementById('sol-pj'))    document.getElementById('sol-pj').value = '';
-  if (document.getElementById('seg-pj'))    document.getElementById('seg-pj').value = '';
+  // Limpeza automática dos campos mantendo o formulário aberto
+  const idsParaLimpar = [
+    'contato-pj', 'cnpj', 'tel-pj', 'email-pj', 'sol-pj', 'seg-pj',
+    'nome-pj', 'cnpj-pj', 'telefone-pj', 'mail-pj', 'solicitacao-pj', 'segmento-pj', 'seg-topo', 'contato', 'sol', 'tel', 'email',
+    'nome-pf', 'cpf', 'tel-pf', 'email-pf', 'sol-pf', 'seg-pf', 'contato-pf', 'cpf-pf', 'telefone-pf', 'solicitacao-pf'
+  ];
 
-  // Limpa a aba de Pessoa Física (PF)
-  if (document.getElementById('nome-pf'))   document.getElementById('nome-pf').value = '';
-  if (document.getElementById('cpf'))       document.getElementById('cpf').value = '';
-  if (document.getElementById('tel-pf'))    document.getElementById('tel-pf').value = '';
-  if (document.getElementById('email-pf'))  document.getElementById('email-pf').value = '';
-  if (document.getElementById('sol-pf'))    document.getElementById('sol-pf').value = '';
-  if (document.getElementById('seg-pf'))    document.getElementById('seg-pf').value = '';
+  idsParaLimpar.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      if (el.tagName === 'SELECT') {
+        el.selectedIndex = 0; // Volta para o "Selecione"
+      } else {
+        el.value = ''; // Limpa campos de texto
+      }
+    }
+  });
 }
 
 // ANIMAÇÕES
@@ -168,7 +187,8 @@ document.querySelectorAll('section').forEach(section => {
 // FECHAR MENU
 document.querySelectorAll('.mob-menu a').forEach(link => {
   link.addEventListener('click', () => {
-    document.getElementById('mobMenu').classList.remove('open');
+    const menu = document.getElementById('mobMenu');
+    if (menu) menu.classList.remove('open');
   });
 });
 
