@@ -693,40 +693,44 @@ Nosso Instagram
 
 <!-- FOOTER -->
 <footer>
-<div class="container">
-<div class="footer-top">
-<div class="footer-brand">
-<a href="#" class="logo">
-<div class="logo-icon"><div class="logo-letters">US</div></div>
-<div class="logo-text"><strong>US Consultoria</strong><small>Farmacêutica</small></div>
-</a>
-<p>Especialistas em regulação sanitária e consultoria farmacêutica em todo o Brasil.</p>
-</div>
-<div class="fcol">
-<h5>Serviços</h5>
-<ul class="flinks">
-<li><a href="#segmentos">Empresas</a></li>
-<li><a href="#segmentos">SNGPC / SNCR</a></li>
-<li><a href="#segmentos">AFE / AE</a></li>
-<li><a href="#segmentos">CBPDA / CBPF</a></li>
-<li><a href="#segmentos">Venda de Farmácias</a></li>
-</ul>
-</div>
-<div class="fcol">
-<h5>Empresa</h5>
-<ul class="flinks">
-<li><a href="#sobre">Sobre Nós</a></li>
-<li><a href="#canal">Canal Oficial</a></li>
-<li><a href="https://www.instagram.com/us_consultoria_farma/" target="_blank" rel="noopener">Instagram</a></li>
-<li><a href="#contato">Fale Conosco</a></li>
-</ul>
-</div>
-</div>
-<div class="footer-bot">
-<p>&copy; 2026 US Consultoria Farmacêutica. Todos os direitos reservados.</p>
-<p>Atendimento online em todo o Brasil 🇧🇷</p>
-</div>
-</div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon"><div class="logo-letters">US</div></div>
+          <div class="logo-text"><strong>US Consultoria</strong><small>Farmacêutica</small></div>
+        </a>
+        <p>Especialistas em regulação sanitária e consultoria farmacêutica em todo o Brasil.</p>
+      </div>
+      
+      <div class="fcol">
+        <h5>Serviços</h5>
+        <ul class="flinks">
+          <li><a href="#segmentos">Empresas</a></li>
+          <li><a href="#segmentos">SNGPC / SNCR</a></li>
+          <li><a href="#segmentos">AFE / AE</a></li>
+          <li><a href="#segmentos">CBPDA / CBPF</a></li>
+          <li><a href="#segmentos">Venda de Farmácias</a></li>
+        </ul>
+      </div>
+      
+      <div class="fcol">
+        <h5>Empresa</h5>
+        <ul class="flinks">
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#canal">Canal Oficial</a></li>
+          <li><a href="https://www.instagram.com/us_consultoria_farma/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#contato">Fale Conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Footer inferior com ano automático -->
+    <div class="footer-bot">
+      <p>&copy; <span id="current-year"></span> US Consultoria Farmacêutica. Todos os direitos reservados.</p>
+      <p>Atendimento online em todo o Brasil 🇧🇷</p>
+    </div>
+  </div>
 </footer>
 
 <!-- MODAL ORÇAMENTO -->
@@ -845,6 +849,11 @@ Nosso Instagram
       }, 500);
     });
   });
+</script>
+
+<!-- Script para atualizar o ano automaticamente no Footer -->
+<script>
+  document.getElementById("current-year").textContent = new Date().getFullYear();
 </script>
 
 </body>
