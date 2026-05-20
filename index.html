@@ -675,9 +675,12 @@ Siga no Instagram
 <h2>Pronto para <span>Regularizar</span> sua Empresa?</h2>
 <p>Não deixe para depois. Evite multas e garanta o crescimento do seu negócio agora mesmo.</p>
 <div class="cta-btns">
-<button class="btn-wpp-cta" onclick="window.open('https://wa.me/5563992050375?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20atendimento%20com%20a%20US%20Consultoria%20Farmac%C3%AAtica.', '_blank')">
-<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.844L.057 23.571l5.866-1.539A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.856a9.847 9.847 0 0 1-5.035-1.381l-.36-.214-3.741.981.999-3.648-.236-.374A9.847 9.847 0 0 1 2.143 12C2.143 6.556 6.556 2.143 12 2.143S21.856 6.556 21.856 12 17.444 21.856 12 21.856z"/></svg>
-Atendimento
+<button class="btn-wpp-cta" onclick="window.open('https://wa.me/5563992050375?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20da%20US%20Consultoria%20Farmacêutica.', '_blank')">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.844L.057 23.571l5.866-1.539A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.856a9.847 9.847 0 0 1-5.035-1.381l-.36-.214-3.741.981.999-3.648-.236-.374A9.847 9.847 0 0 1 2.143 12C2.143 6.556 6.556 2.143 12 2.143S21.856 6.556 21.856 12 17.444 21.856 12 21.856z"/>
+  </svg>
+  Solicitar Orçamento
 </button>
 <a href="https://www.instagram.com/us_consultoria_farma/" target="_blank" rel="noopener" class="btn-insta-cta">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -728,80 +731,81 @@ Nosso Instagram
 
 <!-- MODAL ORÇAMENTO -->
 <div class="modal-overlay" id="modalOrc" onclick="closeModalOut(event)">
-<div class="modal-box" onclick="event.stopImmediatePropagation()">
-<div class="modal-header">
-<h2>Solicitar <span>Orçamento</span></h2>
-<button class="modal-close" onclick="closeModal()">✕</button>
-</div>
-<div class="modal-body">
-<div class="form-tabs">
-<button class="ftab active" onclick="switchTab('pj')">🏢 Pessoa Jurídica</button>
-<button class="ftab" onclick="switchTab('pf')">👤 Pessoa Física</button>
-</div>
-<!-- PJ -->
-<div class="fpanel active" id="panel-pj">
-<h3>Solicite já o seu Orçamento — <span>Pessoa Jurídica</span></h3>
-<form id="form-pj">
-<div class="fgroup">
-<div class="field"><label>CNPJ</label><input type="text" id="cnpj" placeholder="00.000.000/0000-00" required/></div>
-<div class="field"><label>Pessoa para Contato</label><input type="text" id="contato-pj" placeholder="Nome completo" required/></div>
-<div class="field"><label>Telefone — Celular (Preferência WhatsApp)</label><input type="tel" id="tel-pj" placeholder="(00) 00000-0000" required/></div>
-<div class="field"><label>E-mail</label><input type="email" id="email-pj" placeholder="seu@email.com.br"/></div>
-<div class="field">
-  <label>Segmento</label>
-  <select id="seg-pf">
-    <option value="">Selecione seu segmento</option>
-    <option value="Empresa">Empresa — Regularização Completa</option>
-    <option value="AFE">AFE — Autorização de Funcionamento</option>
-    <option value="AE">AE — Autorização Especial</option>
-    <option value="Regularizacao">Regularização Sanitária</option>
-    <option value="SNGPC">SNGPC — Gerenciamento de Controlados</option>
-    <option value="SNCR">SNCR — Controle de Receituários</option>
-    <option value="Farmacia_Popular">Farmácia Popular</option>
-    <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
-    <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
-    <option value="Venda de Farmácia">Venda de Farmácias</option>
-  </select>
-</div>
-<div class="field"><label>Solicitação</label><textarea id="sol-pj" placeholder="Descreva sua necessidade..."></textarea></div>
-</div>
-<button type="button" class="btn-solicitar" onclick="enviarWpp('pj')">📱 Solicitar via WhatsApp</button>
-</form>
-</div>
-<!-- PF -->
-<div class="fpanel" id="panel-pf">
-<h3>Solicite já o seu Orçamento — <span>Pessoa Física</span></h3>
-<form id="form-pf">
-<div class="fgroup">
-<div class="field"><label>CPF</label><input type="text" id="cpf" placeholder="000.000.000-00" required/></div>
-<div class="field"><label>Nome</label><input type="text" id="nome-pf" placeholder="Seu nome completo" required/></div>
-<div class="field"><label>Celular (Preferência WhatsApp)</label><input type="tel" id="tel-pf" placeholder="(00) 00000-0000" required/></div>
-<div class="field"><label>E-mail</label><input type="email" id="email-pf" placeholder="seu@email.com.br"/></div>
-<div class="field">
-  <label>Segmento</label>
-  <select id="seg-pf">
-    <option value="">Selecione seu segmento</option>
-    <option value="Empresa">Empresa — Regularização Completa</option>
-    <option value="AFE">AFE — Autorização de Funcionamento</option>
-    <option value="AE">AE — Autorização Especial</option>
-    <option value="Regularizacao">Regularização Sanitária</option>
-    <option value="SNGPC">SNGPC — Gerenciamento de Controlados</option>
-    <option value="SNCR">SNCR — Controle de Receituários</option>
-    <option value="Farmacia_Popular">Farmácia Popular</option>
-    <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
-    <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
-    <option value="Venda de Farmácia">Venda de Farmácias</option>
-  </select>
-</div>
-<div class="field"><label>Solicitação</label><textarea id="sol-pf" placeholder="Descreva sua necessidade..."></textarea></div>
-</div>
-<button type="button" class="btn-solicitar" onclick="enviarWpp('pf')">📱 Solicitar via WhatsApp</button>
-</form>
-</div>
-</div>
-</div>
-</div>
+  <div class="modal-box" onclick="event.stopImmediatePropagation()">
+    <div class="modal-header">
+      <h2>Solicitar <span>Orçamento</span></h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-tabs">
+        <button class="ftab active" onclick="switchTab('pj')">🏢 Pessoa Jurídica</button>
+        <button class="ftab" onclick="switchTab('pf')">👤 Pessoa Física</button>
+      </div>
 
+      <!-- PJ -->
+      <div class="fpanel active" id="panel-pj">
+        <h3>Solicite já o seu Orçamento — <span>Pessoa Jurídica</span></h3>
+        <form id="form-pj">
+          <div class="fgroup">
+            <div class="field"><label>CNPJ</label><input type="text" id="cnpj" placeholder="00.000.000/0000-00" required/></div>
+            <div class="field"><label>Pessoa para Contato</label><input type="text" id="contato-pj" placeholder="Nome completo" required/></div>
+            <div class="field"><label>Telefone — Celular (Preferência WhatsApp)</label><input type="tel" id="tel-pj" placeholder="(00) 00000-0000" required/></div>
+            <div class="field"><label>E-mail</label><input type="email" id="email-pj" placeholder="seu@email.com.br"/></div>
+            <div class="field">
+              <label>Segmento</label>
+              <select id="seg-pj">
+                <option value="">Selecione seu segmento</option>
+                <option value="Empresa">Empresa — Regularização Completa</option>
+                <option value="AFE">AFE — Autorização de Funcionamento</option>
+                <option value="AE">AE — Autorização Especial</option>
+                <option value="Regularizacao">Regularização Sanitária</option>
+                <option value="SNGPC">SNGPC — Gerenciamento de Controlados</option>
+                <option value="SNCR">SNCR — Controle de Receituários</option>
+                <option value="Farmacia_Popular">Farmácia Popular</option>
+                <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
+                <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+                <option value="Venda de Farmácia">Venda de Farmácias</option>
+              </select>
+            </div>
+            <div class="field"><label>Solicitação</label><textarea id="sol-pj" placeholder="Descreva sua necessidade..."></textarea></div>
+          </div>
+          <button type="button" class="btn-solicitar" onclick="enviarWpp('pj')">📱 Solicitar via WhatsApp</button>
+        </form>
+      </div>
+
+      <!-- PF -->
+      <div class="fpanel" id="panel-pf">
+        <h3>Solicite já o seu Orçamento — <span>Pessoa Física</span></h3>
+        <form id="form-pf">
+          <div class="fgroup">
+            <div class="field"><label>CPF</label><input type="text" id="cpf" placeholder="000.000.000-00" required/></div>
+            <div class="field"><label>Nome</label><input type="text" id="nome-pf" placeholder="Seu nome completo" required/></div>
+            <div class="field"><label>Celular (Preferência WhatsApp)</label><input type="tel" id="tel-pf" placeholder="(00) 00000-0000" required/></div>
+            <div class="field"><label>E-mail</label><input type="email" id="email-pf" placeholder="seu@email.com.br"/></div>
+            <div class="field">
+              <label>Segmento</label>
+              <select id="seg-pf">
+                <option value="">Selecione seu segmento</option>
+                <option value="Empresa">Empresa — Regularização Completa</option>
+                <option value="AFE">AFE — Autorização de Funcionamento</option>
+                <option value="AE">AE — Autorização Especial</option>
+                <option value="Regularizacao">Regularização Sanitária</option>
+                <option value="SNGPC">SNGPC — Gerenciamento de Controlados</option>
+                <option value="SNCR">SNCR — Controle de Receituários</option>
+                <option value="Farmacia_Popular">Farmácia Popular</option>
+                <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
+                <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+                <option value="Venda de Farmácia">Venda de Farmácias</option>
+              </select>
+            </div>
+            <div class="field"><label>Solicitação</label><textarea id="sol-pf" placeholder="Descreva sua necessidade..."></textarea></div>
+          </div>
+          <button type="button" class="btn-solicitar" onclick="enviarWpp('pf')">📱 Solicitar via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 <!-- FLOAT WPP -->
 <a class="float-wpp" href="https://wa.me/5563992050375?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20da%20US%20Consultoria%20Farmacêutica." target="_blank" rel="noopener" aria-label="WhatsApp">
 <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.844L.057 23.571l5.866-1.539A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.856a9.847 9.847 0 0 1-5.035-1.381l-.36-.214-3.741.981.999-3.648-.236-.374A9.847 9.847 0 0 1 2.143 12C2.143 6.556 6.556 2.143 12 2.143S21.856 6.556 21.856 12 17.444 21.856 12 21.856z"/></svg>
