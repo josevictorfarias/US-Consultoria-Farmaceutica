@@ -1,2 +1,3 @@
 🔗 Acesse o site:
-https://josevictorfarias.github.io/US-Consultoria-Farmaceutica/
+https://us-consultoria-farmaceutica-iovb89s4c-jose-victor-s-projects1.vercel.app
+
