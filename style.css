@@ -153,7 +153,12 @@ width: 100%;
 /* SERVIÇOS */
 #servicos{padding:60px 0 100px;background:var(--cream)}
 .sec-hd{margin-bottom:60px}
-.srv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.srv-grid{display:grid !important;grid-template-columns:repeat(3, 1fr) !important;gap:24px !important}
+
+@media (max-width: 992px) {
+  .srv-grid{grid-template-columns:1fr !important}
+}
+
 .srv-card{background:#fff;border-radius:var(--r);padding:36px 30px;border:1px solid rgba(13,51,32,.07);box-shadow:var(--shdm);transition:all .3s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gm),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .srv-card:hover{transform:translateY(-8px);box-shadow:var(--shdl)}
