@@ -29,6 +29,8 @@ function openModalWithSegment(segment) {
       <option value="Farmacia_Popular">Farmácia Popular</option>
       <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
       <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+      <option value="Gases Medicinais">Gases Medicinais</option>
+      <option value="Assessoria Mensal para Drogarias">Assessoria Mensal Para Drogarias</option>
     `;
 
     // Atualiza o select de PJ se ele existir na tela

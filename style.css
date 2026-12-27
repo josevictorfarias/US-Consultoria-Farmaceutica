@@ -510,3 +510,13 @@ transform: scale(1);
 opacity: 1;
 }
 }
+
+/* NOVOS SERVIÇOS */
+.srv-card-planos{grid-column:1/-1;width:100%;max-width:760px;justify-self:center}
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0 8px}
+.plano{border:1px solid rgba(13,51,32,.15);border-radius:14px;padding:20px;background:var(--soft)}
+.plano-premium{border:2px solid var(--gold);background:#fff}
+.plano h4{color:var(--gd)}
+.plano-preco{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gm)}
+.plano-preco small{font-size:.85rem;color:var(--tt)}
+#servicos.fade-up{opacity:1;transform:none}

@@ -366,15 +366,50 @@ Solicitar Orçamento
 </button>
 
      
-    </div> </div> </section>
+  <button class="seg-btn" onclick="openModalWithSegment('Gases Medicinais')">
+    <div class="seg-left">
+        <div class="seg-ico seg-ico-img" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block">
+                <rect width="64" height="64" rx="10" fill="#00543a"/>
+                <text x="32" y="35" font-family="serif" font-size="28" font-weight="900" fill="#c9a227" text-anchor="middle" dominant-baseline="middle">US</text>
+            </svg>
+        </div>
+        <div class="seg-info">
+            <span class="seg-name">Gases Medicinais</span>
+            <span class="seg-sub">Regularização completa para empresas que armazenam, distribuem ou transportam gases medicinais e industriais.</span>
+        </div>
+    </div>
+    <div class="btn-soli-seg">Solicitar</div>
+</button>
+
+<button class="seg-btn" onclick="openModalWithSegment('Assessoria Mensal para Drogarias')">
+    <div class="seg-left">
+        <div class="seg-ico seg-ico-img" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block">
+                <rect width="64" height="64" rx="10" fill="#00543a"/>
+                <text x="32" y="35" font-family="serif" font-size="28" font-weight="900" fill="#c9a227" text-anchor="middle" dominant-baseline="middle">US</text>
+            </svg>
+        </div>
+        <div class="seg-info">
+            <span class="seg-name">Assessoria Mensal para Drogarias</span>
+            <span class="seg-sub">Tenha suporte especializado todos os meses.</span>
+        </div>
+    </div>
+    <div class="btn-soli-seg">Solicitar</div>
+</button>
+
+</div>
+</div>
+</section>
+
 <!-- SERVIÇOS -->
 <section id="servicos">
-<div class="container">
-<div class="sec-hd">
-<div class="stag">Especialidades</div>
-<h2 class="stitle">O que fazemos por <span>você</span></h2>
-<p class="ssub" style="margin-bottom:0">Soluções completas em regulação sanitária, certificação, controle e assessoria farmacêutica.</p>
-</div>
+    <div class="container">
+        <div class="sec-hd">
+            <div class="stag">Especialidades</div>
+            <h2 class="stitle">O que fazemos por <span>você</span></h2>
+            <p class="ssub" style="margin-bottom:0">Soluções completas em regulação sanitária, certificação, controle e assessoria farmacêutica.</p>
+        </div>
 
 <!-- Linha 1: Regulatório -->
 <div class="srv-row-title">
@@ -475,9 +510,9 @@ Solicitar Orçamento
 <h3 class="srv-title">Farmácia Popular</h3>
 <p class="srv-desc">Credenciamento, renovação e adequação ao Programa Farmácia Popular do Brasil.</p>
 <ul class="srv-items">
-<li>Credenciamento no Programa pela Via Judicial pra todo o Brasil</li>
-<li>Renovação de Credenciamento</li>
-<li>Adequação dos requisitos ao programa</li>
+<li>Credenciamento e regularização</li>
+<li>Defesas administrativas e auditorias</li>
+<li>Suporte técnico especializado</li>
 </ul>
 </div>
 </div>
@@ -521,6 +556,64 @@ Solicitar Orçamento
 <li>Manuais técnicos e POPs</li>
 <li>Adequação de processos</li>
 <li>Auditorias de conformidade industrial</li>
+</ul>
+</div>
+<div class="srv-card">
+<div class="srv-ico" style="display:flex;justify-content:center;align-items:center;padding:0;overflow:hidden;height:auto">
+<svg viewBox="0 0 64 64" style="width:100%;height:auto;display:block;margin-top:-2px;transform:scale(1.1);border-radius:12px">
+<defs><linearGradient id="gv7" x1="0" x2="1"><stop offset="0%" stop-color="#003524"/><stop offset="100%" stop-color="#006b47"/></linearGradient></defs>
+<rect width="64" height="64" rx="10" fill="url(#gv7)"/>
+<text x="50%" y="54%" font-family="serif" font-size="28" font-weight="900" fill="#c9a227" text-anchor="middle" dominant-baseline="middle">US</text>
+</svg>
+</div>
+<div class="srv-tag">Gases</div>
+<h3 class="srv-title">Gases Medicinais</h3>
+<p class="srv-desc">Regularização completa para empresas que armazenam, distribuem ou transportam gases medicinais e industriais.</p>
+<ul class="srv-items">
+<li>AFE Anvisa: Autorização de Funcionamento</li>
+<li>Regularização de Distribuidoras e Transportadoras</li>
+<li>Boas Práticas: implantação e certificação (CBPDA)</li>
+<li>Adequação sanitária e documental (manuais, POPs, PGRSS e outros)</li>
+</ul>
+</div>
+
+<div class="srv-card srv-card-planos">
+<div class="srv-ico" style="display:flex;justify-content:center;align-items:center;padding:0;overflow:hidden;height:auto">
+<svg viewBox="0 0 64 64" style="width:100%;height:auto;display:block;margin-top:-2px;transform:scale(1.1);border-radius:12px">
+<defs><linearGradient id="gv8" x1="0" x2="1"><stop offset="0%" stop-color="#003524"/><stop offset="100%" stop-color="#006b47"/></linearGradient></defs>
+<rect width="64" height="64" rx="10" fill="url(#gv8)"/>
+<text x="50%" y="54%" font-family="serif" font-size="28" font-weight="900" fill="#c9a227" text-anchor="middle" dominant-baseline="middle">US</text>
+</svg>
+</div>
+<div class="srv-tag">Plano Mensal</div>
+<h3 class="srv-title">Assessoria Mensal Para Drogarias</h3>
+<p class="srv-desc">Tenha suporte especializado todos os meses. Atendemos em todo o Brasil.</p>
+<div class="planos">
+<div class="plano">
+<h4>Plano Básico</h4>
+<div class="plano-preco">R$ 197<small>/mês</small></div>
+<ul class="srv-items">
+<li>Orientações sobre legislação sanitária</li>
+<li>Acompanhamento de prazos</li>
+<li>Suporte remoto e especializado</li>
+</ul>
+</div>
+<div class="plano plano-premium">
+<h4>👑 Plano Premium</h4>
+<div class="plano-preco">R$ 497<small>/mês</small></div>
+<ul class="srv-items">
+<li>Assessoria sanitária completa</li>
+<li>Suporte Farmácia Popular (credenciamento, auditorias e defesas)</li>
+<li>Auditoria documental preventiva</li>
+<li>Atendimento prioritário e personalizado</li>
+</ul>
+</div>
+</div>
+<ul class="srv-items">
+<li>Segurança e conformidade legal</li>
+<li>Prevenção de irregularidades e autuações</li>
+<li>Rotina regulatória organizada</li>
+<li>Mais tranquilidade para sua drogaria</li>
 </ul>
 </div>
 </div>
@@ -720,6 +813,8 @@ Nosso Instagram
                 <option value="Farmacia_Popular">Farmácia Popular</option>
                 <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
                 <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+                <option value="Gases Medicinais">Gases Medicinais</option>
+<option value="Assessoria Mensal para Drogarias">Assessoria Mensal Para Drogarias</option>
               </select>
             </div>
             <div class="field"><label>Solicitação</label><textarea id="sol-pj" placeholder="Descreva sua necessidade..."></textarea></div>
@@ -750,6 +845,8 @@ Nosso Instagram
                 <option value="Farmacia_Popular">Farmácia Popular</option>
                 <option value="CBPDA">CBPDA — Boas Práticas de Distribuição</option>
                 <option value="CBPF">CBPF — Boas Práticas de Fabricação</option>
+                <option value="Gases Medicinais">Gases Medicinais</option>
+<option value="Assessoria Mensal para Drogarias">Assessoria Mensal Para Drogarias</option>
               </select>
             </div>
             <div class="field"><label>Solicitação</label><textarea id="sol-pf" placeholder="Descreva sua necessidade..."></textarea></div>
